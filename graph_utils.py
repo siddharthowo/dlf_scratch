@@ -38,8 +38,11 @@ class Value:
     def __neg__(self):
         return -1*self
 
-    def __sub(self,other):
+    def __sub__(self,other):
         return self + (-other)
+
+    def __rsub__(self,other):
+        return (-self) + other
 
     def relu(self):
         res=Value(0.0 if self.data<0 else self.data,(self,),"ReLU")
